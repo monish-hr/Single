@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Portfolio Maker | Create Your Professional Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            /* GoZen Blue */
+            --primary-dark: #1d4ed8;
+            --secondary: #f472b6;
+            --bg-dark: #ffffff;
+            /* Clean White Background */
+            --bg-card: #ffffff;
+            /* Clean White Card */
+            --text-light: #0f172a;
+            /* Dark Text */
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #f8fafc;
+            /* Slight contrast for sidebar */
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(37, 99, 235, 0.05);
+            color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-dark);
+            /* Clean White */
+        }
+
+        .top-bar {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .top-bar h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Forms */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Import Box */
+        .import-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .row-input {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .row-input input {
+            flex: 1;
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        input,
+        textarea,
+        select {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Dynamic Lists */
+        .card-item {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .primary-btn,
+        .secondary-btn,
+        .icon-btn,
+        .delete-btn {
+            cursor: pointer;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .primary-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .secondary-btn {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+        }
+
+        .secondary-btn:hover {
+            background: #f8fafc;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .icon-btn {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .add-btn {
+            width: auto;
+            height: auto;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Portfoli.io</span>
+            </div>
+            <nav class="nav-steps">
+                <button class="nav-btn active" data-step="personal"><i class="fa-regular fa-user"></i> Personal
+                    Info</button>
+                <button class="nav-btn" data-step="social"><i class="fa-solid fa-share-nodes"></i> Social Links</button>
+                <button class="nav-btn" data-step="skills"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Skills</button>
+                <button class="nav-btn" data-step="experience"><i class="fa-solid fa-building"></i> Experience</button>
+                <button class="nav-btn" data-step="projects"><i class="fa-solid fa-layer-group"></i> Projects</button>
+                <button class="nav-btn" data-step="jobs"><i class="fa-solid fa-user-plus"></i> Open Jobs</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="generateBtn" class="primary-btn full-width">
+                    <i class="fa-solid fa-rocket"></i> Generate Portfolio
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Build Your Portfolio</h1>
+                <div class="actions">
+                    <button id="importLinkedInBtn" class="secondary-btn small"><i class="fa-brands fa-linkedin"></i>
+                        Auto-Fill from LinkedIn</button>
+                    <button id="previewBtn" class="secondary-btn small"><i class="fa-regular fa-eye"></i>
+                        Preview</button>
+                </div>
+            </header>
+
+            <div class="form-container">
+
+                <!-- Step 1: Personal Info -->
+                <section id="step-personal" class="form-step active">
+                    <h2>Personal Details</h2>
+                    <p class="subtitle">Let's start with the basics.</p>
+
+                    <!-- LinkedIn Import Box -->
+                    <div class="import-box">
+                        <div class="input-group full-width">
+                            <label><i class="fa-brands fa-linkedin"></i> Import from LinkedIn</label>
+                            <div class="row-input">
+                                <input type="url" id="linkedinImportUrl"
+                                    placeholder="Paste your LinkedIn URL here (e.g. linkedin.com/in/johndoe)">
+                                <button id="btnFetchLinkedin" class="primary-btn">Go</button>
+                            </div>
+                            <p class="hint-text">Enter your profile URL to auto-fill your portfolio details.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" placeholder="e.g. Sarah Jenkins">
+                        </div>
+                        <div class="input-group">
+                            <label>Professional Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Senior Technical Recruiter">
+                        </div>
+                        <div class="input-group full-width">
+                            <label>About Me</label>
+                            <textarea id="aboutMe" rows="4"
+                                placeholder="Write a brief professional summary..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" placeholder="sarah@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="location" placeholder="New York, NY">
+                        </div>
+                        <div class="input-group">
+                            <label>Profile Image URL</label>
+                            <input type="url" id="profileImage" placeholder="https://...">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 2: Social Links -->
+                <section id="step-social" class="form-step">
+                    <h2>Social Presence</h2>
+                    <p class="subtitle">Where can people find you?</p>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label><i class="fa-brands fa-linkedin"></i> LinkedIn URL</label>
+                            <input type="url" id="linkedinUrl" placeholder="linkedin.com/in/sarahjenkins">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-brands fa-github"></i> GitHub URL</label>
+                            <input type="url" id="githubUrl" placeholder="github.com/sarahj">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-globe"></i> Personal Website</label>
+                            <input type="url" id="websiteUrl" placeholder="sarahjenkins.com">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-folder-open"></i> Portfolio URL</label>
+                            <input type="url" id="portfolioUrl" placeholder="behance.net/sarahj">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 3: Skills -->
+                <section id="step-skills" class="form-step">
+                    <h2>Skills & Expertise</h2>
+                    <p class="subtitle">Add your top skills (comma separated).</p>
+                    <div class="input-group full-width">
+                        <label>Skills List</label>
+                        <textarea id="skillsList" rows="3"
+                            placeholder="Talent Acquisition, Technical Recruiting, HR Strategy, Employee Relations..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Step 4: Experience -->
+                <section id="step-experience" class="form-step">
+                    <div class="section-header">
+                        <h2>Work Experience</h2>
+                        <button class="icon-btn add-btn" onclick="addExperienceField()"><i class="fa-solid fa-plus"></i>
+                            Add</button>
+                    </div>
+                    <div id="experienceContainer" class="dynamic-list">
+                        <!-- Experience items will be added here -->
+                    </div>
+                </section>
+
+                <!-- Step 5: Projects -->
+                <section id="step-projects" class="form-step">
+                    <div class="section-header">
+                        <h2>Key Projects</h2>
+                        <button class="icon-btn add-btn" onclick="addProjectField()"><i class="fa-solid fa-plus"></i>
+                            Add</button>
+                    </div>
+                    <div id="projectsContainer" class="dynamic-list">
+                        <!-- Project items will be added here -->
+                    </div>
+                </section>
+
+                <!-- Step 6: Open Jobs -->
+                <section id="step-jobs" class="form-step">
+                    <div class="section-header">
+                        <h2>Open Positions</h2>
+                        <button class="icon-btn add-btn" onclick="addJobField()"><i class="fa-solid fa-plus"></i> Add
+                            Job</button>
+                    </div>
+                    <p class="subtitle">List jobs you are currently hiring for.</p>
+                    <div id="jobsContainer" class="dynamic-list">
+                        <!-- Job items will be added here -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Templates for Dynamic Fields (Hidden) -->
+    <template id="experienceTemplate">
+        <div class="card-item experience-item">
+            <div class="card-header">
+                <h3>New Role</h3>
+                <button class="delete-btn" onclick="this.closest('.experience-item').remove()"><i
+                        class="fa-solid fa-trash"></i></button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Job Title</label>
+                    <input type="text" class="exp-title" placeholder="Recruitment Manager">
+                </div>
+                <div class="input-group">
+                    <label>Company</label>
+                    <input type="text" class="exp-company" placeholder="Tech Corp">
+                </div>
+                <div class="input-group">
+                    <label>Start Date</label>
+                    <input type="text" class="exp-start" placeholder="Jan 2020">
+                </div>
+                <div class="input-group">
+                    <label>End Date</label>
+                    <input type="text" class="exp-end" placeholder="Present">
+                </div>
+                <div class="input-group full-width">
+                    <label>Description</label>
+                    <textarea class="exp-desc" rows="2" placeholder="Key responsibilities..."></textarea>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="jobTemplate">
+        <div class="card-item job-item">
+            <div class="card-header">
+                <h3>New Job Opening</h3>
+                <button class="delete-btn" onclick="this.closest('.job-item').remove()"><i
+                        class="fa-solid fa-trash"></i></button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Job Title</label>
+                    <input type="text" class="job-title" placeholder="Senior React Developer">
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" class="job-location" placeholder="Remote / New York">
+                </div>
+                <div class="input-group">
+                    <label>Date Posted</label>
+                    <input type="date" class="job-date">
+                </div>
+                <div class="input-group">
+                    <label>Experience Required</label>
+                    <input type="text" class="job-exp" placeholder="3-5 Years">
+                </div>
+                <div class="input-group">
+                    <label>Salary Range</label>
+                    <input type="text" class="job-salary" placeholder="$100k - $140k">
+                </div>
+                <div class="input-group">
+                    <label>Job Status</label>
+                    <select class="job-status">
+                        <option value="Full Time">Full Time</option>
+                        <option value="Part Time">Part Time</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Availability to Join</label>
+                    <select class="job-availability">
+                        <option value="Immediate">Immediate</option>
+                        <option value="15 Days">15 Days</option>
+                        <option value="30 Days">30 Days</option>
+                        <option value="45 Days">45 Days</option>
+                        <option value="60 Days">60 Days</option>
+                    </select>
+                </div>
+                <div class="input-group full-width">
+                    <label>Required Skills</label>
+                    <input type="text" class="job-skills" placeholder="React, Node.js, TypeScript">
+                </div>
+                <div class="input-group full-width">
+                    <label>Job Description</label>
+                    <textarea class="job-desc" rows="3" placeholder="Role overview..."></textarea>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.form-step');
+
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all
+                    navBtns.forEach(b => b.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+
+                    // Add active class to clicked
+                    btn.classList.add('active');
+                    const stepId = btn.getAttribute('data-step');
+                    document.getElementById(`step-${stepId}`).classList.add('active');
+                });
+            });
+
+            // Dynamic Fields
+            window.addExperienceField = () => {
+                const template = document.getElementById('experienceTemplate');
+                const clone = template.content.cloneNode(true);
+                document.getElementById('experienceContainer').appendChild(clone);
+            };
+
+            window.addProjectField = () => {
+                // Reuse experience template for now or create a specific one if needed
+                // For simplicity in this v1, we can use a similar structure or create a new template
+                // Let's create a simple project card dynamically
+                const container = document.getElementById('projectsContainer');
+                const div = document.createElement('div');
+                div.className = 'card-item project-item';
+                div.innerHTML = `
+            <div class="card-header">
+                <h3>New Project</h3>
+                <button class="delete-btn" onclick="this.closest('.project-item').remove()"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Project Name</label>
+                    <input type="text" class="proj-name" placeholder="HR Analytics Dashboard">
+                </div>
+                <div class="input-group">
+                    <label>Role</label>
+                    <input type="text" class="proj-role" placeholder="Lead Recruiter">
+                </div>
+                <div class="input-group full-width">
+                    <label>Description</label>
+                    <textarea class="proj-desc" rows="2" placeholder="Project details..."></textarea>
+                </div>
+                <div class="input-group full-width">
+                    <label>Link</label>
+                    <input type="url" class="proj-link" placeholder="https://...">
+                </div>
+            </div>
+        `;
+                container.appendChild(div);
+            };
+
+            window.addJobField = () => {
+                const template = document.getElementById('jobTemplate');
+                const clone = template.content.cloneNode(true);
+                document.getElementById('jobsContainer').appendChild(clone);
+            };
+
+            // Generate Portfolio
+            document.getElementById('generateBtn').addEventListener('click', generatePortfolio);
+
+            // Mock LinkedIn Import Logic
+            const populateMockData = () => {
+                // Personal
+                document.getElementById('fullName').value = "Alex Morgan";
+                document.getElementById('jobTitle').value = "Senior Technical Recruiter";
+                document.getElementById('aboutMe').value = "Passionate about connecting top talent with innovative companies. 7+ years of experience in full-cycle recruiting for tech startups and Fortune 500s.";
+                document.getElementById('email').value = "alex.morgan@example.com";
+                document.getElementById('phone').value = "+1 (555) 123-4567";
+                document.getElementById('location').value = "San Francisco, CA";
+                document.getElementById('profileImage').value = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+
+                // Social
+                document.getElementById('linkedinUrl').value = "https://linkedin.com/in/alexmorgan";
+                document.getElementById('githubUrl').value = "https://github.com/alexrecruits";
+                document.getElementById('websiteUrl').value = "https://alexmorgan.io";
+
+                // Skills
+                document.getElementById('skillsList').value = "Technical Recruiting, Sourcing, Boolean Search, ATS Management, Employer Branding, Diversity & Inclusion, Salary Negotiation";
+
+                // Add Mock Experience
+                // Clear existing first if needed, but for now just add
+                document.getElementById('experienceContainer').innerHTML = '';
+                addExperienceField();
+                const exp = document.querySelector('.experience-item');
+                exp.querySelector('.exp-title').value = "Lead Recruiter";
+                exp.querySelector('.exp-company').value = "TechFlow Systems";
+                exp.querySelector('.exp-start').value = "2021";
+                exp.querySelector('.exp-end').value = "Present";
+                exp.querySelector('.exp-desc').value = "Leading a team of 5 recruiters. Doubled engineering headcount in 12 months.";
+
+                // Add Mock Project
+                document.getElementById('projectsContainer').innerHTML = '';
+                addProjectField();
+                const proj = document.querySelector('.project-item');
+                proj.querySelector('.proj-name').value = "Global Hiring Initiative";
+                proj.querySelector('.proj-role').value = "Project Lead";
+                proj.querySelector('.proj-desc').value = "Standardized hiring processes across 4 international offices, reducing time-to-hire by 30%.";
+
+                // Add Mock Job
+                document.getElementById('jobsContainer').innerHTML = '';
+                addJobField();
+                const job = document.querySelector('.job-item');
+                job.querySelector('.job-title').value = "Senior Backend Engineer";
+                job.querySelector('.job-location').value = "Remote (US/Canada)";
+                job.querySelector('.job-date').value = "2023-10-15";
+                job.querySelector('.job-exp').value = "5+ Years";
+                job.querySelector('.job-salary').value = "$160k - $200k";
+                job.querySelector('.job-status').value = "Full Time";
+                job.querySelector('.job-availability').value = "30 Days";
+                job.querySelector('.job-skills').value = "Python, Django, PostgreSQL, AWS";
+                job.querySelector('.job-desc').value = "We are looking for an experienced backend engineer to scale our core infrastructure.";
+            };
+
+            // Header Button
+            document.getElementById('importLinkedInBtn').addEventListener('click', () => {
+                populateMockData();
+                alert("Mock data imported!");
+            });
+
+            // New Input Field Button
+            document.getElementById('btnFetchLinkedin').addEventListener('click', () => {
+                const url = document.getElementById('linkedinImportUrl').value;
+                if (!url) {
+                    alert("Please enter a LinkedIn URL first.");
+                    return;
+                }
+
+                const btn = document.getElementById('btnFetchLinkedin');
+                const originalText = btn.innerText;
+                btn.innerText = "Fetching...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    populateMockData();
+                    btn.innerText = "Success!";
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                    }, 1500);
+                }, 1500); // Simulate network delay
+            });
+        });
+
+        function generatePortfolio() {
+            // Collect Data
+            const data = {
+                personal: {
+                    name: document.getElementById('fullName').value,
+                    title: document.getElementById('jobTitle').value,
+                    about: document.getElementById('aboutMe').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    location: document.getElementById('location').value,
+                    image: document.getElementById('profileImage').value
+                },
+                social: {
+                    linkedin: document.getElementById('linkedinUrl').value,
+                    github: document.getElementById('githubUrl').value,
+                    website: document.getElementById('websiteUrl').value,
+                    portfolio: document.getElementById('portfolioUrl').value
+                },
+                skills: document.getElementById('skillsList').value.split(',').map(s => s.trim()).filter(s => s),
+                experience: [],
+                projects: [],
+                jobs: []
+            };
+
+            // Collect Experience
+            document.querySelectorAll('.experience-item').forEach(item => {
+                data.experience.push({
+                    title: item.querySelector('.exp-title').value,
+                    company: item.querySelector('.exp-company').value,
+                    start: item.querySelector('.exp-start').value,
+                    end: item.querySelector('.exp-end').value,
+                    desc: item.querySelector('.exp-desc').value
+                });
+            });
+
+            // Collect Projects
+            document.querySelectorAll('.project-item').forEach(item => {
+                data.projects.push({
+                    name: item.querySelector('.proj-name').value,
+                    role: item.querySelector('.proj-role').value,
+                    desc: item.querySelector('.proj-desc').value,
+                    link: item.querySelector('.proj-link').value
+                });
+            });
+
+            // Collect Jobs
+            document.querySelectorAll('.job-item').forEach(item => {
+                data.jobs.push({
+                    title: item.querySelector('.job-title').value,
+                    location: item.querySelector('.job-location').value,
+                    date: item.querySelector('.job-date').value,
+                    exp: item.querySelector('.job-exp').value,
+                    salary: item.querySelector('.job-salary').value,
+                    status: item.querySelector('.job-status').value,
+                    availability: item.querySelector('.job-availability').value,
+                    skills: item.querySelector('.job-skills').value,
+                    desc: item.querySelector('.job-desc').value
+                });
+            });
+
+            console.log('Generating Portfolio with Data:', data);
+
+            // Create the HTML Content
+            const portfolioHTML = createPortfolioHTML(data);
+
+            // Download File
+            downloadHTML(portfolioHTML, `${data.personal.name.replace(/\s+/g, '_')}_Portfolio.html`);
+        }
+
+        function downloadHTML(content, filename) {
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function createPortfolioHTML(data) {
+            // This function will generate the full HTML string for the standalone portfolio
+            // Using a template literal for simplicity
+
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${data.personal.name} - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #ffffff;
+            --text: #0f172a;
+            --card: #ffffff;
+            --border: #e2e8f0;
+        }
+        body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+        header { text-align: center; padding: 4rem 0; }
+        .profile-img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); margin-bottom: 1rem; }
+        h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+        .title { color: var(--primary); font-size: 1.5rem; font-weight: 500; }
+        .social-links { margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem; }
+        .social-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 2rem; text-decoration: none; transition: 0.3s; }
+        .social-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        section { margin-bottom: 4rem; }
+        h2 { font-size: 2rem; border-bottom: 2px solid var(--primary); display: inline-block; margin-bottom: 2rem; padding-bottom: 0.5rem; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        .job-card { border-left: 4px solid var(--primary); }
+        .job-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+        .job-title { font-size: 1.25rem; font-weight: 700; }
+        .job-tag { background: rgba(37, 99, 235, 0.1); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.8rem; }
+        .job-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.9rem; color: #64748b; margin-bottom: 1rem; }
+        .apply-btn { display: inline-block; background: var(--primary); color: white; padding: 0.5rem 1.5rem; border-radius: 0.5rem; text-decoration: none; margin-top: 1rem; }
+        
+        .skill-tag { display: inline-block; background: var(--card); padding: 0.5rem 1rem; border-radius: 0.5rem; margin: 0.25rem; border: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            ${data.personal.image ? `<img src="${data.personal.image}" class="profile-img" alt="Profile">` : ''}
+            <h1>${data.personal.name}</h1>
+            <p class="title">${data.personal.title}</p>
+            <p>${data.personal.location} • ${data.personal.email} • ${data.personal.phone}</p>
+            <div class="social-links">
+                ${data.social.linkedin ? `<a href="${data.social.linkedin}" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>` : ''}
+                ${data.social.github ? `<a href="${data.social.github}" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>` : ''}
+                ${data.social.website ? `<a href="${data.social.website}" class="social-btn"><i class="fa-solid fa-globe"></i> Website</a>` : ''}
+            </div>
+        </header>
+
+        <section>
+            <h2>About Me</h2>
+            <p>${data.personal.about.replace(/\n/g, '<br>')}</p>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <div>
+                ${data.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+            </div>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            <div class="grid">
+                ${data.experience.map(exp => `
+                    <div class="card">
+                        <h3>${exp.title}</h3>
+                        <p style="color: var(--primary)">${exp.company}</p>
+                        <p style="font-size: 0.9rem; color: #94a3b8">${exp.start} - ${exp.end}</p>
+                        <p style="margin-top: 1rem">${exp.desc}</p>
+                    </div>
+                `).join('')}
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="grid">
+                ${data.projects.map(proj => `
+                    <div class="card">
+                        <h3>${proj.name}</h3>
+                        <p style="color: var(--primary)">${proj.role}</p>
+                        <p>${proj.desc}</p>
+                        ${proj.link ? `<a href="${proj.link}" style="color: var(--primary); text-decoration: none; margin-top: 0.5rem; display: inline-block;">View Project &rarr;</a>` : ''}
+                    </div>
+                `).join('')}
+            </div>
+        </section>
+
+        <section>
+            <h2>Open Positions</h2>
+            <div class="grid">
+                ${data.jobs.map(job => `
+                    <div class="card job-card">
+                        <div class="job-header">
+                            <div class="job-title">${job.title}</div>
+                            <span class="job-tag">${job.status}</span>
+                        </div>
+                        <div class="job-details">
+                            <div><i class="fa-solid fa-location-dot"></i> ${job.location}</div>
+                            <div><i class="fa-regular fa-clock"></i> ${job.availability}</div>
+                            <div><i class="fa-solid fa-money-bill"></i> ${job.salary}</div>
+                            <div><i class="fa-solid fa-briefcase"></i> ${job.exp}</div>
+                        </div>
+                        <p>${job.desc}</p>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; color: #94a3b8">
+                            <strong>Skills:</strong> ${job.skills}
+                        </div>
+                        <a href="mailto:${data.personal.email}?subject=Application for ${job.title}" class="apply-btn">Apply Now</a>
+                    </div>
+                `).join('')}
+            </div>
+        </section>
+    </div>
+</body>
+</html>`;
+        }
+    </script>
+</body>
+
+</html>
